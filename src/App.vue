@@ -93,7 +93,7 @@ onMounted(function () {
         </span></span>
         <div class="ed-name">
           <i class="fas fa-map ed-name-icon"></i>
-          <input class="ed-name-input" v-if="S.map" type="text" :value="S.map.name" @input="rename" :placeholder="t('map.name')" :aria-label="t('map.name')">
+          <input class="ed-name-input" v-if="S.map" type="text" dir="auto" :value="S.map.name" @input="rename" :placeholder="t('map.name')" :aria-label="t('map.name')">
           <span class="ed-name-empty" v-if="!S.map">{{ t('file.noMap') }}</span>
         </div>
         <RulesMenu v-if="S.map" :year="S.ruleYear" :years="S.ruleYears" :upcoming="S.upcomingYears" @pick="E.changeRules"></RulesMenu>
@@ -160,7 +160,7 @@ onMounted(function () {
           <button class="ed-btn icon" type="button" @click="E.zoomOut()" :title="t('common.zoomOut')">
             <i class="fas fa-search-minus"></i>
           </button>
-          <span class="ed-zoom">{{ fixed(S.zoom, 1) }} px/cm</span>
+          <span class="ed-zoom" dir="ltr">{{ fixed(S.zoom, 1) }} px/cm</span>
           <button class="ed-btn icon" type="button" @click="E.zoomIn()" :title="t('common.zoomIn')">
             <i class="fas fa-search-plus"></i>
           </button>
@@ -169,7 +169,7 @@ onMounted(function () {
           </button>
         </div>
         <button class="ed-export" type="button" @click="E.exportWorld()" :disabled="!S.map || S.exporting" :class="{ blocked: S.blocking, working: S.exporting }" :aria-busy="S.exporting" :title="S.exporting ? t('export.working') : S.blocking ? t('export.blocked') : t('export.button')">
-          <i class="fas" :class="S.exporting ? 'fa-spinner fa-spin' : 'fa-globe'"></i>.wbt
+          <i class="fas" :class="S.exporting ? 'fa-spinner fa-spin' : 'fa-globe'"></i><span dir="ltr">.wbt</span>
         </button>
       </header>
       <div class="ed-body">
@@ -224,7 +224,7 @@ onMounted(function () {
             <div class="ed-size-box" :class="{ fresh: S.ui.freshMap }">
               <div class="ed-size-head">
                 <span class="ed-size-title">{{ t('map.size.title') }}</span>
-                <span class="ed-size-cm">{{ 12 * S.map.width }} × {{ 12 * S.map.length }} cm</span>
+                <span class="ed-size-cm" dir="ltr">{{ 12 * S.map.width }} × {{ 12 * S.map.length }} cm</span>
               </div>
               <!-- one grid for both rows: the names' column is as wide as the longer name, in every language -->
               <div class="ed-size-rows">

@@ -23,22 +23,36 @@ test('empty screen (en), then the language switched', async ({ page }) => {
     expect(await page.evaluate(() => document.documentElement.lang)).toBe('ja');
 });
 
+// Persian, right to left: the start screen, a map opened with its checks, a tool's panel and the
+// room 4 creator, all turned; the map itself is not
+test('right to left (fa): the page turned, the map not', async ({ page }) => {
+    await boot(page, { lang: 'fa' });
+    expect(await page.evaluate(() => document.documentElement.dir)).toBe('rtl');
+    await shot(page, 'empty-fa');
+    await openMap(page, 'mapA.json');
+    await shot(page, 'mapA-open-fa');
+    await tool(page, 'victim');
+    await hover(page, 30, 30);
+    await shot(page, 'tool-victim-fa');
+});
+
 // every language: its flag and name in the menu, and the page in it (the lang attribute, its texts)
 test('the languages: each with its flag, each switching the page', async ({ page }) => {
     await boot(page, { lang: 'en' });
     await page.locator('.ed-status .ed-lang').click();
     const items = page.locator('.ed-lang-item');
-    await expect(items).toHaveCount(12);
-    await expect(items.locator('img.ed-lang-flag')).toHaveCount(12);
+    await expect(items).toHaveCount(13);
+    await expect(items.locator('img.ed-lang-flag')).toHaveCount(13);
     await page.keyboard.press('Escape');
     const titles: Record<string, string> = { ja: 'マップを始めましょう', en: 'Start a map', es: 'Empieza un mapa', 'pt-BR': 'Comece um mapa',
         de: 'Eine Karte beginnen', 'zh-CN': '开始一张地图', ko: '맵 시작하기', fr: 'Commencer une carte', tr: 'Bir harita başlatın',
-        id: 'Mulai sebuah peta', th: 'เริ่มแผนที่', 'zh-Hant': '開始一張地圖' };
+        id: 'Mulai sebuah peta', th: 'เริ่มแผนที่', 'zh-Hant': '開始一張地圖', fa: 'شروع یک نقشه' };
     for (const [code, title] of Object.entries(titles)) {
         await page.locator('.ed-status .ed-lang').click();
         await page.locator(`.ed-lang-item[lang="${code}"]`).click();
         await settle(page, 100);
         expect(await page.evaluate(() => document.documentElement.lang)).toBe(code);
+        expect(await page.evaluate(() => document.documentElement.dir)).toBe(code === 'fa' ? 'rtl' : 'ltr');
         await expect(page.locator('.ed-empty h2')).toHaveText(title);
     }
 });
