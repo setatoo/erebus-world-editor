@@ -1541,7 +1541,9 @@
    page turns by itself; what they do not turn is here. The map, the rotation dial and the colour
    picker are pictures of the field and stay as they are, and so does the checks card: the map's fit
    keeps clear of it on the right (editor.ts, fitInset). */
-/* arrows that point on, or back, point the other way */
-[dir="rtl"] .fa-chevron-right, [dir="rtl"] .fa-arrow-right, [dir="rtl"] .fa-arrow-left { transform: scaleX(-1); }
+/* the arrows of the guide's buttons (on, back) point the other way; arrows that are pictures (an
+   obstacle's or a room 4 shape's icon) do not */
+[dir="rtl"] .ed-flip { transform: scaleX(-1); }
+/* (the map's canvases are dir="ltr": a canvas's text takes its direction) */
 /* sizes, keys and code are left to right in any text */
 .ed-zoom, .ed-size-cm, .ed-tool-key, code, kbd { unicode-bidi: isolate; }

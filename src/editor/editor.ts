@@ -3210,7 +3210,10 @@ export function createEditor() {
             if (!tourLook()) return;
             e.preventDefault();
             e.stopPropagation();
-            const go = ({ arrowright: 1, enter: 1, ' ': 1, arrowleft: -1 } as Record<string, number>)[e.key.toLowerCase()];
+            // the arrow keys go the way the arrows on the buttons point: on is left, right to left
+            const on = document.documentElement.dir === 'rtl' ? 'arrowleft' : 'arrowright';
+            const back = on === 'arrowleft' ? 'arrowright' : 'arrowleft';
+            const go = ({ [on]: 1, enter: 1, ' ': 1, [back]: -1 } as Record<string, number>)[e.key.toLowerCase()];
             if (go) apply(function () { tourGo(go); });
             else if (e.key === 'Escape') apply(endTour);
         }, true);
